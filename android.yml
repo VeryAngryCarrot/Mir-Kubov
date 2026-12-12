@@ -1,0 +1,30 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get game source
+        uses: actions/checkout@v4
+
+      - name: Build APK with Godot
+        uses: barichello/godot-ci:4.3
+        with:
+          args: >
+            --headless
+            --verbose
+            --export-debug "Android"
+            build/MirKubov.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mir-Kubov-Android
+          path: build/MirKubov.apk
+          if-no-files-found: error
+          retention-days: 14
